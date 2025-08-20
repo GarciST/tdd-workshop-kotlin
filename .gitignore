@@ -25,3 +25,72 @@ replay_pid*
 
 # Kotlin Gradle plugin data, see https://kotlinlang.org/docs/whatsnew20.html#new-directory-for-kotlin-data-in-gradle-projects
 .kotlin/
+
+# =========================
+# Maven
+# =========================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Mantén el wrapper de Maven en el repo
+!/.mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# IntelliJ IDEA
+# =========================
+# Archivos de proyecto
+*.iml
+*.ipr
+*.iws
+
+# Ignora todo .idea por defecto…
+.idea/*
+
+# …pero permite compartir configuraciones útiles del equipo
+!.idea/.gitignore
+!.idea/codeStyles
+!.idea/inspectionProfiles
+!.idea/dictionaries
+!.idea/runConfigurations
+!.idea/scopes
+
+# Archivos de usuario/temporales de IntelliJ
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/httpRequests/
+out/
+
+# =========================
+# Java / JVM
+# =========================
+*.class
+hs_err_pid*
+replay_pid*
+
+# =========================
+# Artefactos (por si salen fuera de target/)
+# =========================
+*.jar
+*.war
+*.ear
+
+# =========================
+# Logs y temporales
+# =========================
+*.log
+*.tmp
+
+# =========================
+# SO
+# =========================
+.DS_Store
+Thumbs.db
