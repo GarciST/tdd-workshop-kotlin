@@ -7,14 +7,10 @@ import org.springframework.stereotype.Service
 
 @Service
 class EmployeeService(private val repository: EmployeeRepository) {
-    
-    fun save(name: String, lastName: String, passport: String): Employee {
-        val existingEmployee = repository.findByPassport(passport)
-        if (existingEmployee != null) {
-            throw EmployeeAlreadyExistsException("Employee with passport $passport already exists")
-        }
-        
-        val employee = Employee.of(name, lastName, passport)
-        return repository.save(employee)
-    }
+
+    fun save(name: String, lastName: String, passport: String): Employee =
+        repository.findByPassport(passport)
+            ?.let { throw EmployeeAlreadyExistsException("Employee with passport $passport already exists") }
+            ?: Employee.of(name, lastName, passport)
+                .let(repository::save)
 } 
