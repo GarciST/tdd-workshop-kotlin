@@ -35,7 +35,7 @@ class EmployeeServiceTest {
     }
 
     @Test
-    fun `should orchestrate employee creation and persistence successfully`() {
+    fun `should save employee successfully`() {
         val name = "Carlos"
         val lastName = "García"
         val passport = "ABC123"
@@ -49,7 +49,7 @@ class EmployeeServiceTest {
     }
 
     @Test
-    fun `should call repository to check for existing employee before creation`() {
+    fun `should throw EmployeeAlreadyExistsException when employee already exists`() {
         val name = "Carlos"
         val lastName = "García"
         val passport = "ABC123"
